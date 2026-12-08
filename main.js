@@ -126,28 +126,35 @@ function markFilledCells(matrix) {
 // buttons 
 solveBtn.addEventListener('click', () => {
 
-  const matrix = readGridFromHtml(); 
-  const solver = new Sudoku(matrix); 
-  const success = solver.solve(); 
+  const matrix = readGridFromHtml();
+  const solver = new Sudoku(matrix);
 
-  if (success) { 
-    
-    //write to html 
-    writeGridToHtml(matrix, solver.grid); 
-    status.textContent = 'Solved' ; 
-    status.className = 'success'; 
+  // Check whether the starting puzzle is valid
+  if (!solver.isValidGrid()) {
+
+    status.textContent = 'Invalid puzzle: duplicate numbers found';
+    status.className = 'error';
+
+    return;
+  }
+
+  // Try to solve the puzzle
+  const success = solver.solve();
+
+  if (success) {
+
+    writeGridToHtml(matrix, solver.grid);
+
+    status.textContent = 'Solved';
+    status.className = 'success';
+
+  } else {
+
+    status.textContent = 'No solution exists for this puzzle';
+    status.className = 'error';
 
   }
-  else{ 
-    //cant be solved 
-    //error 
-    status.textContent = 'No solutions available'; 
-    status.className = 'error'; 
-
-  }// end if / else 
-
-} ); 
-
+});
 
 clearBtn.addEventListener('click' , () => { 
   
